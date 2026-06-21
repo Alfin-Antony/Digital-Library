@@ -1,0 +1,418 @@
+:root {
+  --brand-primary: #2c3e50;
+  --brand-gradient: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+  --text-main: #1e293b;
+  --text-slate: #64748b;
+  --input-focus-border: #475569;
+  --panel-bg: #f8fafc;
+  --card-radius: 16px;
+  --transition-cubic: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-split-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--panel-bg);
+  overflow-x: hidden;
+}
+
+.auth-brand-side {
+  flex: 1.1;
+  background: var(--brand-gradient);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: #ffffff;
+}
+
+.auth-brand-side::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.brand-overlay-content {
+  max-width: 460px;
+  z-index: 2;
+}
+
+.floating-logo {
+  font-size: 56px;
+  margin-bottom: 24px;
+  display: inline-block;
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.brand-overlay-content h2 {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.brand-overlay-content p {
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.brand-graphic-badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.auth-form-side {
+  flex: 0.9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: #f8fafc;
+}
+
+.creative-form-card {
+  background-color: #ffffff;
+  padding: 48px;
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.03),
+              0 8px 10px -6px rgba(15, 23, 42, 0.03);
+  border: 1px solid #edf2f7;
+}
+
+.form-card-header {
+  margin-bottom: 32px;
+}
+
+.form-card-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--brand-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.form-card-header p {
+  font-size: 14px;
+  color: var(--text-slate);
+  line-height: 1.5;
+}
+
+.premium-inputs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-descriptor-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-inner-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  color: var(--text-slate);
+  pointer-events: none;
+}
+
+.input-with-icon input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition-cubic);
+}
+
+.input-with-icon input:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px rgba(71, 85, 105, 0.1);
+  background-color: #ffffff;
+}
+
+.creative-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: var(--transition-cubic);
+}
+
+.creative-submit-btn:hover {
+  background-color: #1a252f;
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.16);
+  transform: translateY(-1px);
+}
+
+.creative-submit-btn:active {
+  transform: translateY(0);
+}
+
+.login-redirect-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--text-slate);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-cubic);
+}
+
+.login-redirect-btn:hover {
+  background: #f1f5f9;
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.auth-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: modalFade 0.2s ease-out;
+}
+
+.auth-modal-box {
+  background-color: #ffffff;
+  padding: 36px;
+  width: 92%;
+  max-width: 400px;
+  border-radius: var(--card-radius);
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  animation: modalPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.status-graphic-ring {
+  font-size: 40px;
+  margin-bottom: 14px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+}
+
+.status-graphic-ring.success { background-color: #ecfdf5; }
+.status-graphic-ring.error { background-color: #fef2f2; }
+
+.auth-modal-box h3 {
+  font-size: 20px;
+  color: var(--brand-primary);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.auth-modal-box p {
+  font-size: 14px;
+  color: var(--text-slate);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.auth-modal-dismiss {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-cubic);
+}
+
+.auth-modal-dismiss:hover {
+  background-color: #1a252f;
+}
+
+@media (max-width: 900px) {
+  .auth-brand-side {
+    display: none;
+  }
+  .auth-split-wrapper {
+    justify-content: center;
+    align-items: center;
+  }
+  .auth-form-side {
+    flex: 1;
+    width: 100%;
+  }
+  .creative-form-card {
+    padding: 32px 24px;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.custom-file-upload-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.hidden-file-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: -1;
+}
+
+.file-upload-trigger-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px dashed #cbd5e1;
+  background-color: #f8fafc;
+  color: var(--text-slate);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-cubic);
+}
+
+.file-upload-trigger-label:hover {
+  border-color: var(--input-focus-border);
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+.upload-icon {
+  font-size: 18px;
+}
+
+.file-name-tag {
+  color: var(--brand-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Inline Field Error */
+.field-error-msg {
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field-error-msg::before {
+  content: "⚠ ";
+  font-size: 11px;
+}
+
+.input-with-icon.field-error input {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Make sure the input leaves enough padding on the right for the eye button */
+.input-with-icon input {
+  width: 100%;
+  padding-right: 40px; 
+}
+
+/* Style the eye toggle button */
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.password-toggle-btn:focus {
+  outline: none;
+}

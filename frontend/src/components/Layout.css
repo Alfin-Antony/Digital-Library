@@ -1,0 +1,168 @@
+:root {
+  --nav-bg: #ffffff;
+  --footer-bg: #1e293b;
+  --primary-color: #2c3e50;
+  --accent-color: #e67e22;
+  --text-dark: #34495e;
+  --text-light: #f8fafc;
+  --border-color: #e2e8f0;
+  --transition: all 0.2s ease-in-out;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  font-size: 24px;
+}
+
+.header-brand h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-color);
+  letter-spacing: -0.5px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-link-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.nav-link-btn:hover {
+  background-color: #f1f5f9;
+  color: var(--primary-color);
+}
+
+.primary-action-btn {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.primary-action-btn:hover {
+  background-color: #1a252f;
+  color: #ffffff;
+}
+
+.logout-action-btn {
+  color: #ef4444;
+  border: 1px solid #fee2e2;
+}
+
+.logout-action-btn:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.app-footer {
+  background-color: var(--footer-bg);
+  color: #94a3b8;
+  padding: 40px 40px 20px 40px;
+  margin-top: auto; 
+  width: 100%;
+}
+
+/* Center the main content area */
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* Centers items horizontally */
+  text-align: center;    /* Centers the text inside the elements */
+  margin: 0 auto;        /* Safeguard to center the container itself */
+}
+
+/* Center the specific info block if needed */
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Ensure the copyright bottom bar is also centered */
+.footer-bottom {
+  text-align: center;
+  width: 100%;
+}
+
+.footer-info h3 {
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.footer-info p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-links {
+  min-width: 150px;
+}
+
+.footer-links h4 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.footer-links ul {
+  list-items: none;
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+}
+
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: 16px 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-content {
+    flex-direction: column;
+  }
+}

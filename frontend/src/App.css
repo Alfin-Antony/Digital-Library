@@ -1,0 +1,15 @@
+/* Reset the root React mount container to allow full-screen layouts */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left; /* Undoes the default centering */
+}
+
+/* Ensure the main app wrapper doesn't restrict space */
+.App {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
